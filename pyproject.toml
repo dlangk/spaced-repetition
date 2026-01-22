@@ -1,0 +1,35 @@
+[project]
+name = "srs"
+version = "0.1.0"
+description = "Terminal-based spaced repetition system with AI card generation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.0",
+    "pydantic>=2.0",
+    "anthropic>=0.40",
+    "pymupdf>=1.24.0",
+    "pymupdf4llm>=0.0.10",
+    "textual>=0.44.0",
+    "rich>=13.7.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+srs = "cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
